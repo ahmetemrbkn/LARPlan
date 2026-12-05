@@ -1,0 +1,42 @@
+{
+  "name": "LARPlan",
+  "productName": "LARPlan",
+  "version": "1.0.0",
+  "description": "Ders, sınav ve ödev takvimi",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "exe": "electron-builder --win"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "electron": "^45.6.1",
+    "electron-builder": "^26.0.0"
+  },
+  "build": {
+    "appId": "com.larplan.app",
+    "productName": "LARPlan",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "**/*",
+      "!dist/**",
+      "!*.zip"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "ikon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "LARPlan"
+    }
+  }
+}

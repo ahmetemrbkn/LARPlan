@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'">
+  <title>LARPlan</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <button id="ok" title="LARPlan">
+    <img src="ikon.png" alt="" draggable="false">
+    <span id="rozet" hidden></span>
+  </button>
+
+  <div id="panel">
+    <div id="panel-icerik">
+            <div id="ust-bar">
+        <img src="ikon.png" class="logo" alt="LARPlan" draggable="false">
+        <button id="kapat-buton" title="LARPlan'ı kapat">⏻</button>
+      </div>
+      <div id="sekmeler">
+        <button class="sekme secili" data-bolum="ders-bolumu">📚 Dersler</button>
+        <button class="sekme" data-bolum="sinav-bolumu">📝 Sınavlar</button>
+        <button class="sekme" data-bolum="odev-bolumu">✅ Ödevler</button>
+        <button class="sekme" data-bolum="not-bolumu">🎓 Notlar</button>
+      </div>
+
+      <!-- ========== DERSLER ========== -->
+      <div id="ders-bolumu" class="bolum">
+        <div id="gorunum-secici">
+          <button class="gorunum-buton secili" data-gorunum="liste">📋 Liste</button>
+          <button class="gorunum-buton" data-gorunum="hafta">🗓️ Haftalık</button>
+        </div>
+
+        <!-- Liste görünümü -->
+        <div id="liste-gorunumu">
+          <div id="gunler"></div>
+          <div id="dersler"></div>
+
+          <button id="ders-ekle-buton" class="ekle-buton">+ Ders Ekle</button>
+
+          <form id="ders-formu" class="form">
+            <div id="ders-form-baslik" class="form-baslik">Yeni Ders</div>
+            <input id="ders-ad" type="text" placeholder="Ders adı" required>
+            <select id="ders-gun"></select>
+
+            <div class="form-etiket">Saat</div>
+            <div class="saat-satiri">
+              <div id="ders-baslangic" class="saat-secici"></div>
+              <span class="tire">–</span>
+              <div id="ders-bitis" class="saat-secici"></div>
+            </div>
+
+            <input id="ders-derslik" type="text" placeholder="Derslik (isteğe bağlı) ör. B-204">
+            <input id="ders-hoca" type="text" placeholder="Hoca (isteğe bağlı)">
+            <input id="ders-devamsizlik-siniri" type="number" min="0" placeholder="Devamsızlık sınırı (isteğe bağlı) ör. 4">
+
+            <div class="form-etiket">Renk</div>
+            <div id="ders-renk" class="renk-secici"></div>
+
+            <div class="form-butonlar">
+              <button type="button" id="ders-iptal" class="iptal-buton">İptal</button>
+              <button type="submit" id="ders-kaydet" class="kaydet-buton">Kaydet</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Haftalık görünüm -->
+        <div id="haftalik" hidden></div>
+      </div>
+
+      <!-- ========== SINAVLAR ========== -->
+      <div id="sinav-bolumu" class="bolum" hidden>
+        <div id="sinavlar"></div>
+
+        <button id="sinav-ekle-buton" class="ekle-buton">+ Sınav Ekle</button>
+
+        <form id="sinav-formu" class="form">
+          <div id="sinav-form-baslik" class="form-baslik">Yeni Sınav</div>
+          <input id="sinav-ad" type="text" placeholder="Sınav adı (ör. Matematik Vize)" required>
+
+          <div class="form-etiket">Tarih ve saat</div>
+          <input id="sinav-tarih" type="date" required>
+          <div class="saat-satiri">
+            <div id="sinav-saat" class="saat-secici"></div>
+          </div>
+
+          <textarea id="sinav-notlar" rows="2" placeholder="Konular / notlar (isteğe bağlı)"></textarea>
+
+          <div class="form-butonlar">
+            <button type="button" id="sinav-iptal" class="iptal-buton">İptal</button>
+            <button type="submit" id="sinav-kaydet" class="kaydet-buton">Kaydet</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- ========== ÖDEVLER ========== -->
+      <div id="odev-bolumu" class="bolum" hidden>
+        <div id="odevler"></div>
+
+        <button id="odev-ekle-buton" class="ekle-buton">+ Ödev Ekle</button>
+
+        <form id="odev-formu" class="form">
+          <div id="odev-form-baslik" class="form-baslik">Yeni Ödev</div>
+          <input id="odev-baslik" type="text" placeholder="Ödev (ör. Fizik Lab Raporu)" required>
+          <input id="odev-ders" type="text" list="odev-ders-listesi" placeholder="Ders (isteğe bağlı)">
+          <datalist id="odev-ders-listesi"></datalist>
+
+          <div class="form-etiket">Teslim tarihi ve saati</div>
+          <input id="odev-tarih" type="date" required>
+          <div class="saat-satiri">
+            <div id="odev-saat" class="saat-secici"></div>
+          </div>
+
+          <textarea id="odev-aciklama" rows="2" placeholder="Açıklama (isteğe bağlı)"></textarea>
+
+          <div class="form-butonlar">
+            <button type="button" id="odev-iptal" class="iptal-buton">İptal</button>
+            <button type="submit" id="odev-kaydet" class="kaydet-buton">Kaydet</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- ========== NOTLAR ========== -->
+      <div id="not-bolumu" class="bolum" hidden>
+        <div id="genel-ortalama"></div>
+        <div id="not-dersleri"></div>
+
+        <button id="not-ekle-buton" class="ekle-buton">+ Ders Ekle</button>
+
+        <form id="not-formu" class="form">
+          <div id="not-form-baslik" class="form-baslik">Yeni Ders</div>
+          <input id="not-ad" type="text" list="not-ders-listesi" placeholder="Ders adı" required>
+          <datalist id="not-ders-listesi"></datalist>
+
+          <div class="iki-sutun">
+            <label class="kucuk-alan">
+              Kredi
+              <input id="not-kredi" type="number" min="0" step="0.5" required>
+            </label>
+            <label class="kucuk-alan">
+              Geçme notu
+              <input id="not-gecme" type="number" min="0" max="100" required>
+            </label>
+          </div>
+
+          <div class="form-etiket">Sınavlar ve ağırlıkları (%)</div>
+          <div id="bilesen-listesi"></div>
+          <button type="button" id="bilesen-ekle" class="kucuk-buton">+ Sınav / ödev ekle</button>
+
+          <div class="form-butonlar">
+            <button type="button" id="not-iptal" class="iptal-buton">İptal</button>
+            <button type="submit" id="not-kaydet" class="kaydet-buton">Kaydet</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- ========== POMODORO (panelin en altında hep görünür) ========== -->
+    <div id="pomodoro">
+      <div id="pomodoro-ilerleme"><div id="pomodoro-dolgu"></div></div>
+      <div class="pomodoro-satir">
+        <div class="pomodoro-bilgi">
+          <button id="pomodoro-mod" title="Modu değiştir">🍅 Çalışma</button>
+          <div id="pomodoro-sayac">Bugün: 0 pomodoro</div>
+        </div>
+        <div id="pomodoro-sure">25:00</div>
+        <div class="pomodoro-butonlar">
+          <button id="pomodoro-baslat" title="Başlat / duraklat">▶</button>
+          <button id="pomodoro-sifirla" title="Sıfırla">↺</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="saat-secici.js"></script>
+  <script src="ortak.js"></script>
+  <script src="dersler.js"></script>
+  <script src="haftalik.js"></script>
+  <script src="sinavlar.js"></script>
+  <script src="odevler.js"></script>
+  <script src="notlar.js"></script>
+  <script src="pomodoro.js"></script>
+  <script src="renderer.js"></script>
+</body>
+</html>
