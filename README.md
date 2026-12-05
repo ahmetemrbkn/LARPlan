@@ -53,17 +53,13 @@ LARPlan ekranın sağ kenarında küçük bir turuncu sekme olarak durur. Tıkla
 
 ---
 
+
 ## 📸 Ekran görüntüleri
 
-<!-- Ekran görüntülerini "ekran-goruntuleri" klasörüne koyup aşağıdaki satırları düzenleyebilirsin -->
-<!--
 <p align="center">
   <img src="ekran-goruntuleri/dersler.png" width="300">
   <img src="ekran-goruntuleri/haftalik.png" width="500">
 </p>
--->
-
-*Yakında*
 
 ---
 
